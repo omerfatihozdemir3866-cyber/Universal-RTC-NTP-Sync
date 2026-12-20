@@ -1,9 +1,11 @@
+#define UTC_OFFSET_MINUTES 180                // Display only: Türkiye UTC+3 = 180, UTC = 0
 // Set true only on a PCF8523 board wired for standard battery switchover.
 // false preserves the current mode. It does not disable an existing backup.
 constexpr bool ENABLE_PCF8523_BACKUP = false;
 // Writes UTC on startup and every 24 hours. Only writes after a fresh NTP response.
 #include <UniversalRtcNtp.h>
 #include <WiFi.h>
+#include "LocalTime.h"
 #if __has_include("secrets.h")
 #include "secrets.h"
 #else
@@ -47,8 +49,8 @@ void loop() {
   }
   rtcntp::DateTime t;
   if (rtc.read(t)) {
-    Serial.printf("%04u-%02u-%02u %02u:%02u:%02u UTC\n",
-                  t.year, t.month, t.day, t.hour, t.minute, t.second);
+    printLocalAndUtc(t.epoch());
+    Serial.println();
   } else Serial.println("RTC read failed");
   delay(1000);
 }

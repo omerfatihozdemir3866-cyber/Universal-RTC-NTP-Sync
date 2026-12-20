@@ -8,6 +8,8 @@ An Arduino library for ESP32 that writes UTC to a real-time clock, restores syst
 
 **PCF8523 backup.** Single-clock examples report the battery switching mode at startup. After confirming the battery and wiring, set `ENABLE_PCF8523_BACKUP` to `true` at the top of the sketch for standard switchover. The default `false` preserves the existing setting. Check the serial monitor. Register readback cannot prove battery health. Test time retention without main power and with Wi-Fi offline.
 
+**Local time.** The RTC stores UTC. Examples that print the time show local time with UTC beside it: `2026-12-20 18:00:00 (UTC 2026-12-20 15:00:00)`. Set `UTC_OFFSET_MINUTES` at the top of the sketch. The default is 180 (Türkiye, UTC+3). Use 0 for UTC. Daylight saving changes are not automatic.
+
 ## Set up Wi-Fi from a phone
 
 1. Only [PhoneSetup](examples/PhoneSetup/PhoneSetup.ino) requires **WiFiManager** by tzapu (2.0.17). Install it through Arduino Library Manager. Check the chip and pins before uploading. A successful network sync writes UTC to the RTC.

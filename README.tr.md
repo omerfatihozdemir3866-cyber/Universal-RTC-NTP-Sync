@@ -8,6 +8,8 @@ ESP32 ve Deneyap Kart v2 ile beş farklı gerçek zamanlı saat modülünü kull
 
 **PCF8523 yedek pili.** Tek saatli örneklerde başlangıçta pil geçiş modu okunur. Uygun pil ve bağlantıyı doğruladıktan sonra standart geçiş için örneğin başındaki `ENABLE_PCF8523_BACKUP` değerini `true` yap. Varsayılan `false` mevcut ayarı korur. Seri monitör uyarılarını kontrol et. Ayarın okunması pilin sağlam olduğunu kanıtlamaz. Ana beslemeyi kesip internet kapalıyken saatin ilerlediğini doğrula.
 
+**Yerel saat.** Modülde UTC saklanır. Saati yazdıran örnekler yerel saati, yanında UTC ile gösterir: `2026-12-20 18:00:00 (UTC 2026-12-20 15:00:00)`. Saat farkını kodun başındaki `UTC_OFFSET_MINUTES` satırından dakika olarak ayarla. Varsayılan 180'dir (Türkiye, UTC+3). Yalnızca UTC için 0 yaz. Yaz saati uygulanan ülkelerde değeri elle değiştirmek gerekir.
+
 ## Telefonla Wi-Fi kurulumu
 
 1. Yalnızca [PhoneSetup örneği](examples/PhoneSetup/PhoneSetup.ino) için Arduino Kütüphane Yöneticisi'nden **WiFiManager** (tzapu, 2.0.17) kur. Yüklemeden önce modülü ve pinleri doğrula. Bu örnek NTP yanıtından sonra RTC'ye UTC yazar.

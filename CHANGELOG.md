@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Examples that print the time show local time with UTC beside it. Set `UTC_OFFSET_MINUTES` at the top of the sketch.
+
 ## 0.2.2
 
 - PhoneSetup retries the saved network after portal timeout or disconnection.
