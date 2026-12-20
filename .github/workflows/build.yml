@@ -14,6 +14,10 @@ jobs:
             -Itests/host -Isrc src/Calendar.cpp src/Ds1302.cpp src/I2cClock.cpp src/Sync.cpp \
             tests/host/MockPins.cpp tests/host/Test.cpp -o /tmp/rtc-test
           /tmp/rtc-test
+      - name: Check PhoneSetup retry timing
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror tests/phone_retry.cpp -o /tmp/phone-retry
+          /tmp/phone-retry
 
   lint:
     runs-on: ubuntu-latest

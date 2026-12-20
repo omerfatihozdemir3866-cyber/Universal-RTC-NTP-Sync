@@ -1,3 +1,6 @@
+// Set true only on a PCF8523 board wired for standard battery switchover.
+// false preserves the current mode. It does not disable an existing backup.
+constexpr bool ENABLE_PCF8523_BACKUP = false;
 // Run BasicSync first. This example does not start Wi-Fi or write the RTC calendar.
 #include <UniversalRtcNtp.h>
 #include <time.h>
@@ -8,9 +11,11 @@
 rtcntp::Ds3231 rtc;
 rtcntp::Sync clockSync(rtc);
 
+#include "BackupCheck.h"
 void setup() {
   Serial.begin(115200);
   Wire.begin();
+  checkBackup(rtc);
 }
 void loop() {
   static bool ready = false;

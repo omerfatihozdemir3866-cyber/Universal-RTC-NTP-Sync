@@ -4,7 +4,9 @@
 
 An Arduino library for ESP32 that writes UTC to a real-time clock, restores system time offline and measures how fast a module gains or loses time. One API covers five chips. No external Arduino libraries are required.
 
-**Experimental 0.2.1.** All five drivers have simulated register tests. The original [DS1302 project](https://github.com/omerfatihozdemir3866-cyber/ESP32S3-DS1302-NTP-Sync) was tested on hardware. This new library still needs hardware validation on all five chips. No drift figures in the tests are physical measurements.
+**Experimental 0.2.2.** All five drivers have simulated register tests. The original [DS1302 project](https://github.com/omerfatihozdemir3866-cyber/ESP32S3-DS1302-NTP-Sync) was tested on hardware. This new library still needs hardware validation on all five chips. No drift figures in the tests are physical measurements.
+
+**PCF8523 backup.** Single-clock examples report the battery switching mode at startup. After confirming the battery and wiring, set `ENABLE_PCF8523_BACKUP` to `true` at the top of the sketch for standard switchover. The default `false` preserves the existing setting. Check the serial monitor. Register readback cannot prove battery health. Test time retention without main power and with Wi-Fi offline.
 
 ## Set up Wi-Fi from a phone
 
@@ -12,10 +14,11 @@ An Arduino library for ESP32 that writes UTC to a real-time clock, restores syst
 2. Open a trusted serial monitor at 115200 baud and restart. If saved Wi-Fi fails, join the printed `RTC-Clock-Setup-…` network using its temporary key. Stay connected even if your phone reports no internet.
 3. Open [192.168.4.1](http://192.168.4.1/) if the portal does not appear. Choose EN or TR, select your 2.4 GHz network, enter its password and tap **Connect**. Credentials are stored on the ESP32. No home Wi-Fi password goes into the sketch.
 4. The setup window lasts 180 seconds. Restart to retry. A valid RTC remains readable during setup and offline. Keep serial logs private. Phone setup still needs a physical hardware test.
+5. After the portal closes or Wi-Fi drops, PhoneSetup retries a saved network immediately and every 30 seconds while offline. No extra attempts run during setup. Restart to provision if no network is saved.
 
 ## Pick your hardware
 
-| Chip | Constructor | Connection | Hardware test for 0.2.1 |
+| Chip | Constructor | Connection | Hardware test for 0.2.2 |
 | --- | --- | --- | --- |
 | [DS1302](https://www.analog.com/media/en/technical-documentation/data-sheets/DS1302.pdf) | `rtcntp::Ds1302 rtc(10, 9, 8);` | CLK, DAT, RST in that order | Pending |
 | [DS3231](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf) | `rtcntp::Ds3231 rtc;` | I²C 0x68 | Pending |
@@ -82,4 +85,4 @@ void loop() {}
 
 ## Development
 
-See [TESTING.md](TESTING.md) for reproducible tests and a hardware checklist. Reports with a module photo or model number, board, core version, wiring and sanitized serial output are welcome. Do not post Wi-Fi credentials. No Arduino Library Manager submission has been made for this separate project.
+See [TESTING.md](TESTING.md) for reproducible tests and a hardware checklist. Reports with a module photo or model number, board, core version, wiring and sanitized serial output are welcome. Do not post Wi-Fi credentials. [Arduino Library Registry accepted this project](https://github.com/arduino/library-registry/pull/9944). New versions appear after indexing.

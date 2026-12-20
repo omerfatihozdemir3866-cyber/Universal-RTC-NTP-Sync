@@ -1,3 +1,6 @@
+// Set true only on a PCF8523 board wired for standard battery switchover.
+// false preserves the current mode. It does not disable an existing backup.
+constexpr bool ENABLE_PCF8523_BACKUP = false;
 // Writes UTC on startup and every 24 hours. Only writes after a fresh NTP response.
 #include <UniversalRtcNtp.h>
 #include <WiFi.h>
@@ -23,9 +26,11 @@ bool getNetworkTime() {
 rtcntp::Ds3231 rtc;
 rtcntp::Sync clockSync(rtc);
 
+#include "BackupCheck.h"
 void setup() {
   Serial.begin(115200);
   Wire.begin();
+  checkBackup(rtc);
 }
 
 void loop() {

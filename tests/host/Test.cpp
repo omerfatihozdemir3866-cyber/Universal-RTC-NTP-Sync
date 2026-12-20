@@ -154,6 +154,17 @@ int main() {
   Ds3231 x(a); Ds1307 y(b); Pcf8563 z(c); Pcf8523 w(d);
   i2c(x,a,0,true); i2c(y,b,0,false); i2c(z,c,2,false); i2c(w,d,3,false);
   assert(w.enableStandardBackup() && d.regs[2] == 3);
+  uint8_t mode = 0;
+  d.regs[2] = 0xEB;
+  assert(w.readPowerMode(mode) && mode == 7);
+  d.failWrite = true;
+  assert(!w.enableStandardBackup());
+  d.failWrite = false;
+  assert(w.enableStandardBackup() && d.regs[2] == 0x0B);
+  assert(w.readPowerMode(mode) && mode == 0);
+  d.shortRead = true;
+  assert(!w.readPowerMode(mode));
+  d.shortRead = false;
   puts("DS3231, DS1307, PCF8563, PCF8523: bus tests passed");
   timing();
   puts("Sync, recovery, timeouts, independent drift and projections passed");

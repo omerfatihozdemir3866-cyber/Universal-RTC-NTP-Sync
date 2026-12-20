@@ -48,13 +48,14 @@ class I2cClock : public Clock {
  protected:
   enum class Model { DS_3231, DS_1307, PCF_8563, PCF_8523 };
   I2cClock(TwoWire &bus, Model model) : bus_(bus), model_(model) {}
+  bool fetch(uint8_t reg, uint8_t *bytes, size_t count);
   bool update(uint8_t reg, uint8_t clearBits, uint8_t setBits = 0);
  private:
   TwoWire &bus_;
   const Model model_;
   uint8_t address() const;
   uint8_t base() const;
-  bool fetch(uint8_t reg, uint8_t *bytes, size_t count);
+
   bool store(uint8_t reg, const uint8_t *bytes, size_t count);
 };
 
@@ -74,7 +75,17 @@ class Pcf8523 final : public I2cClock {
  public:
   explicit Pcf8523(TwoWire &bus = Wire) : I2cClock(bus, Model::PCF_8523) {}
   // Optional, for a module with a suitable backup supply. Preserve interrupts.
-  bool enableStandardBackup() { return update(2, 0xE0); }
+  // PM[2:0] in Control_3. A mode read cannot verify the battery itself.
+  bool readPowerMode(uint8_t &mode) {
+    uint8_t v;
+    if (!fetch(2, &v, 1)) return false;
+    mode = v >> 5;
+    return true;
+  }
+  bool enableStandardBackup() {
+    uint8_t mode;
+    return update(2, 0xE0) && readPowerMode(mode) && mode == 0;
+  }
 };
 
 struct Sample {

@@ -4,7 +4,9 @@
 
 ESP32 ve Deneyap Kart v2 ile beş farklı gerçek zamanlı saat modülünü kullanmak için Arduino kütüphanesi. İnternetten alınan saati modüle yazar, internet yokken ESP32 saatini modülden geri yükler ve saatlerin ne kadar ileri veya geri gittiğini ölçer.
 
-**0.2.1 deneysel ön sürümdür.** Beş sürücünün yazılım simülasyonu var. Önceki DS1302 projesi fiziksel kartta denenmişti. Bu sürümde beş modülün de fiziksel doğrulaması bekleniyor.
+**0.2.2 deneysel ön sürümdür.** Beş sürücünün yazılım simülasyonu var. Önceki DS1302 projesi fiziksel kartta denenmişti. Bu sürümde beş modülün de fiziksel doğrulaması bekleniyor.
+
+**PCF8523 yedek pili.** Tek saatli örneklerde başlangıçta pil geçiş modu okunur. Uygun pil ve bağlantıyı doğruladıktan sonra standart geçiş için örneğin başındaki `ENABLE_PCF8523_BACKUP` değerini `true` yap. Varsayılan `false` mevcut ayarı korur. Seri monitör uyarılarını kontrol et. Ayarın okunması pilin sağlam olduğunu kanıtlamaz. Ana beslemeyi kesip internet kapalıyken saatin ilerlediğini doğrula.
 
 ## Telefonla Wi-Fi kurulumu
 
@@ -12,6 +14,7 @@ ESP32 ve Deneyap Kart v2 ile beş farklı gerçek zamanlı saat modülünü kull
 2. Seri monitörü 115200 baud ile aç ve kartı yeniden başlat. Kayıtlı ağa bağlanamazsa seri monitördeki `RTC-Clock-Setup-…` ağına telefonla katıl. Aynı ekranda yazan geçici anahtarı kullan. Telefon internet olmadığı için uyarırsa bağlı kal.
 3. Sayfa açılmazsa [192.168.4.1](http://192.168.4.1/) adresini aç. TR / EN ile dili seç. 2,4 GHz ağını seçip parolanı gir ve **Bağlan** düğmesine dokun. Bilgiler ESP32'de saklanır. Ev ağının şifresi kaynak koduna yazılmaz.
 4. Kurulum süresi 180 saniyedir. Gerekirse kartı yeniden başlat. Geçerli RTC saati portal açıkken ve internet yokken okunur. Seri çıktıyı paylaşma. Telefonla kurulum henüz fiziksel kart üzerinde denenmedi.
+5. Portal kapandığında veya bağlantı kesildiğinde PhoneSetup kayıtlı ağı hemen, ardından 30 saniyede bir dener. Portal açıkken ek deneme yapmaz. Ağ kaydı yoksa kurulum için kartı yeniden başlat.
 
 ## Kurulum
 
@@ -55,4 +58,4 @@ Deneyap Kart v2 üzerinde önceki projede kullanılan GPIO numaraları 10, 9 ve 
 - `projectedSeconds(30)` ve `projectedSeconds(365)` aynı hız korunursa beklenen ek sapmayı hesaplar. `resyncHours(1)` sıfır farktan bir saniye hataya kadar tahmini süreyi verir. Ölçülen hız farkı sıfırsa bu süre tanımsızdır.
 - Ölçüm ESP32 saatine göredir. Ağ kesintisi, NTP düzeltmeleri, sıcaklık ve haberleşme gecikmeleri sonucu etkileyebilir. Referans saati elle değiştirince tüm ölçüm nesnelerinde `reset()` çağır. Yeniden başlatmada önceki ölçümler kaybolur. Milisaniye cinsinden çıktı, aynı düzeyde doğruluk garantisi vermez.
 
-Bu proje için Arduino Library Manager başvurusu yapılmadı. Donanım denemelerinde kart ve modül bilgisini, pinleri, çekirdek sürümünü ve özel bilgilerden arındırılmış seri çıktıyı paylaşabilirsin.
+[Arduino Library Registry başvuruyu kabul etti](https://github.com/arduino/library-registry/pull/9944). Yeni sürümler indeksleme sonrasında görünür. Donanım denemelerinde kart ve modül bilgisini, pinleri, çekirdek sürümünü ve özel bilgilerden arındırılmış seri çıktıyı paylaşabilirsin.
