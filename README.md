@@ -4,7 +4,7 @@
 
 An Arduino library for ESP32 that writes UTC to a real-time clock, restores system time offline and measures how fast a module gains or loses time. One API covers five chips. No external Arduino libraries are required.
 
-**Experimental 0.2.2.** All five drivers have simulated register tests. The original [DS1302 project](https://github.com/omerfatihozdemir3866-cyber/ESP32S3-DS1302-NTP-Sync) was tested on hardware. This new library still needs hardware validation on all five chips. No drift figures in the tests are physical measurements.
+**Experimental 0.2.3.** All five drivers have simulated register tests. The original [DS1302 project](https://github.com/omerfatihozdemir3866-cyber/ESP32S3-DS1302-NTP-Sync) was tested on hardware. This new library still needs hardware validation on all five chips. No drift figures in the tests are physical measurements.
 
 **PCF8523 backup.** Single-clock examples report the battery switching mode at startup. After confirming the battery and wiring, set `ENABLE_PCF8523_BACKUP` to `true` at the top of the sketch for standard switchover. The default `false` preserves the existing setting. Check the serial monitor. Register readback cannot prove battery health. Test time retention without main power and with Wi-Fi offline.
 
@@ -20,7 +20,7 @@ An Arduino library for ESP32 that writes UTC to a real-time clock, restores syst
 
 ## Pick your hardware
 
-| Chip | Constructor | Connection | Hardware test for 0.2.2 |
+| Chip | Constructor | Connection | Hardware test for 0.2.3 |
 | --- | --- | --- | --- |
 | [DS1302](https://www.analog.com/media/en/technical-documentation/data-sheets/DS1302.pdf) | `rtcntp::Ds1302 rtc(10, 9, 8);` | CLK, DAT, RST in that order | Pending |
 | [DS3231](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf) | `rtcntp::Ds3231 rtc;` | I²C 0x68 | Pending |

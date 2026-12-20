@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 
 - Examples that print the time show local time with UTC beside it. Set `UTC_OFFSET_MINUTES` at the top of the sketch.
 

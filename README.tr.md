@@ -4,7 +4,7 @@
 
 ESP32 ve Deneyap Kart v2 ile beş farklı gerçek zamanlı saat modülünü kullanmak için Arduino kütüphanesi. İnternetten alınan saati modüle yazar, internet yokken ESP32 saatini modülden geri yükler ve saatlerin ne kadar ileri veya geri gittiğini ölçer.
 
-**0.2.2 deneysel ön sürümdür.** Beş sürücünün yazılım simülasyonu var. Önceki DS1302 projesi fiziksel kartta denenmişti. Bu sürümde beş modülün de fiziksel doğrulaması bekleniyor.
+**0.2.3 deneysel ön sürümdür.** Beş sürücünün yazılım simülasyonu var. Önceki DS1302 projesi fiziksel kartta denenmişti. Bu sürümde beş modülün de fiziksel doğrulaması bekleniyor.
 
 **PCF8523 yedek pili.** Tek saatli örneklerde başlangıçta pil geçiş modu okunur. Uygun pil ve bağlantıyı doğruladıktan sonra standart geçiş için örneğin başındaki `ENABLE_PCF8523_BACKUP` değerini `true` yap. Varsayılan `false` mevcut ayarı korur. Seri monitör uyarılarını kontrol et. Ayarın okunması pilin sağlam olduğunu kanıtlamaz. Ana beslemeyi kesip internet kapalıyken saatin ilerlediğini doğrula.
 
