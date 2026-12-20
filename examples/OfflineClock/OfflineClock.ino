@@ -1,0 +1,30 @@
+// Run BasicSync first. This example does not start Wi-Fi or write the RTC calendar.
+#include <UniversalRtcNtp.h>
+#include <time.h>
+
+// Select exactly one driver. Never guess the chip at address 0x68.
+// Alternatives: rtcntp::Ds1307, rtcntp::Pcf8563, rtcntp::Pcf8523.
+// For DS1302 use rtcntp::Ds1302 rtc(10, 9, 8); and omit Wire.begin().
+rtcntp::Ds3231 rtc;
+rtcntp::Sync clockSync(rtc);
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();
+}
+void loop() {
+  static bool ready = false;
+  if (!ready) {
+    ready = rtc.begin() && clockSync.restoreSystemTime();
+    if (!ready) {
+      Serial.println("No valid ticking UTC clock. Check wiring or run BasicSync.");
+      delay(5000);
+      return;
+    }
+  }
+  time_t now = time(nullptr);
+  struct tm utc;
+  gmtime_r(&now, &utc);
+  Serial.println(&utc, "%Y-%m-%d %H:%M:%S UTC");
+  delay(1000);
+}

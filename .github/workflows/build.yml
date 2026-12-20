@@ -1,0 +1,49 @@
+name: RTC checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  simulation:
+    name: Calendar, register and drift tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run RTC tests with sanitizers
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie \
+            -Itests/host -Isrc src/Calendar.cpp src/Ds1302.cpp src/I2cClock.cpp src/Sync.cpp \
+            tests/host/MockPins.cpp tests/host/Test.cpp -o /tmp/rtc-test
+          /tmp/rtc-test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/arduino-lint-action@v2
+        with:
+          project-type: library
+          library-manager: submit
+
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [esp32s3, deneyapkartv2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.arduino15
+          key: rtc-esp32-3.3.6-${{ runner.os }}
+      - name: Install ESP32 core
+        run: |
+          URL=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$URL"
+          arduino-cli core install esp32:esp32@3.3.6 --additional-urls "$URL"
+      - name: Compile all examples
+        run: |
+          for sketch in examples/*; do
+            arduino-cli compile --warnings all --library . --fqbn esp32:esp32:${{ matrix.board }} "$sketch"
+          done

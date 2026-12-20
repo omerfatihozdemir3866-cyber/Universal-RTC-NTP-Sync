@@ -1,0 +1,7 @@
+build/
+out/
+.pio/
+secrets.h
+*.exe
+*.o
+.DS_Store
