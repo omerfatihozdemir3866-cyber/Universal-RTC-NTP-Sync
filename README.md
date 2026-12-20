@@ -4,18 +4,18 @@
 
 An Arduino library for ESP32 that writes UTC to a real-time clock, restores system time offline and measures how fast a module gains or loses time. One API covers five chips. No external Arduino libraries are required.
 
-**Experimental 0.2.0.** All five drivers have simulated register tests. The original [DS1302 project](https://github.com/omerfatihozdemir3866-cyber/ESP32S3-DS1302-NTP-Sync) was tested on hardware. This new library still needs hardware validation on all five chips. No drift figures in the tests are physical measurements.
+**Experimental 0.2.1.** All five drivers have simulated register tests. The original [DS1302 project](https://github.com/omerfatihozdemir3866-cyber/ESP32S3-DS1302-NTP-Sync) was tested on hardware. This new library still needs hardware validation on all five chips. No drift figures in the tests are physical measurements.
 
 ## Set up Wi-Fi from a phone
 
 1. Only [PhoneSetup](examples/PhoneSetup/PhoneSetup.ino) requires **WiFiManager** by tzapu (2.0.17). Install it through Arduino Library Manager. Check the chip and pins before uploading. A successful network sync writes UTC to the RTC.
-2. Open a trusted serial monitor at 115200 baud and restart. If saved Wi-Fi fails, join the printed `RTC-Setup-…` network using its temporary key. Stay connected even if your phone reports no internet.
-3. Open [192.168.4.1](http://192.168.4.1/) if the portal does not appear. Select **Configure WiFi**, choose your 2.4 GHz network and save. Credentials are stored on the ESP32. No home Wi-Fi password goes into the sketch.
+2. Open a trusted serial monitor at 115200 baud and restart. If saved Wi-Fi fails, join the printed `RTC-Clock-Setup-…` network using its temporary key. Stay connected even if your phone reports no internet.
+3. Open [192.168.4.1](http://192.168.4.1/) if the portal does not appear. Choose EN or TR, select your 2.4 GHz network, enter its password and tap **Connect**. Credentials are stored on the ESP32. No home Wi-Fi password goes into the sketch.
 4. The setup window lasts 180 seconds. Restart to retry. A valid RTC remains readable during setup and offline. Keep serial logs private. Phone setup still needs a physical hardware test.
 
 ## Pick your hardware
 
-| Chip | Constructor | Connection | Hardware test for 0.2.0 |
+| Chip | Constructor | Connection | Hardware test for 0.2.1 |
 | --- | --- | --- | --- |
 | [DS1302](https://www.analog.com/media/en/technical-documentation/data-sheets/DS1302.pdf) | `rtcntp::Ds1302 rtc(10, 9, 8);` | CLK, DAT, RST in that order | Pending |
 | [DS3231](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf) | `rtcntp::Ds3231 rtc;` | I²C 0x68 | Pending |
