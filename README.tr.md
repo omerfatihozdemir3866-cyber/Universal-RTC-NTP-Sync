@@ -1,10 +1,12 @@
 # Universal RTC NTP Sync
 
+Arduino Kütüphane Yöneticisi'nde **UniversalRtcNtp** diye arat (eski sürümler: "Universal RTC NTP Sync").
+
 [English](README.md) · [Test planı](TESTING.md) · [MIT lisansı](LICENSE)
 
 ESP32 ve Deneyap Kart v2 ile beş farklı gerçek zamanlı saat modülünü kullanmak için Arduino kütüphanesi. İnternetten alınan saati modüle yazar, internet yokken ESP32 saatini modülden geri yükler ve saatlerin ne kadar ileri veya geri gittiğini ölçer.
 
-**0.2.3 deneysel ön sürümdür.** Beş sürücünün yazılım simülasyonu var. Önceki DS1302 projesi fiziksel kartta denenmişti. Bu sürümde beş modülün de fiziksel doğrulaması bekleniyor.
+**0.3.0 deneysel ön sürümdür.** Beş sürücünün yazılım simülasyonu var. Önceki DS1302 projesi fiziksel kartta denenmişti. Bu sürümde beş modülün de fiziksel doğrulaması bekleniyor.
 
 **PCF8523 yedek pili.** Tek saatli örneklerde başlangıçta pil geçiş modu okunur. Uygun pil ve bağlantıyı doğruladıktan sonra standart geçiş için örneğin başındaki `ENABLE_PCF8523_BACKUP` değerini `true` yap. Varsayılan `false` mevcut ayarı korur. Seri monitör uyarılarını kontrol et. Ayarın okunması pilin sağlam olduğunu kanıtlamaz. Ana beslemeyi kesip internet kapalıyken saatin ilerlediğini doğrula.
 
@@ -22,7 +24,7 @@ ESP32 ve Deneyap Kart v2 ile beş farklı gerçek zamanlı saat modülünü kull
 
 1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kur. Otomatik testlerde 3.3.6 kullanılıyor.
 2. [Sürümler](https://github.com/omerfatihozdemir3866-cyber/Universal-RTC-NTP-Sync/releases) sayfasından kütüphane ZIP dosyasını indir. Arduino IDE'de **Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle** yoluyla kur.
-3. **Dosya → Örnekler → Universal RTC NTP Sync → BasicSync** örneğini aç ve bir kopyasını kaydet.
+3. **Dosya → Örnekler → UniversalRtcNtp → BasicSync** örneğini aç ve bir kopyasını kaydet.
 4. Örnekteki `rtcntp::Ds3231 rtc;` satırını aşağıdaki tablodan modülüne uygun satırla değiştir. DS1302 kullanıyorsan `Wire.begin();` satırını kaldır.
 5. Wi-Fi bilgilerini kendi kopyana gir veya aynı klasörde `secrets.h` dosyasında WIFI_SSID ve WIFI_PASSWORD tanımla. Şifrelerini paylaşma. Seri monitörü 115200 baud ile aç.
 

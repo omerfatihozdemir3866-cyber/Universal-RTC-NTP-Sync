@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- The Library Manager name is now `UniversalRtcNtp`, matching the header file. Earlier versions were listed as "Universal RTC NTP Sync". The code is unchanged.
+
 ## 0.2.3
 
 - Examples that print the time show local time with UTC beside it. Set `UTC_OFFSET_MINUTES` at the top of the sketch.

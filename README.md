@@ -1,10 +1,12 @@
 # Universal RTC NTP Sync
 
+In Arduino Library Manager search for **UniversalRtcNtp** (earlier versions: "Universal RTC NTP Sync").
+
 [![RTC checks](https://github.com/omerfatihozdemir3866-cyber/Universal-RTC-NTP-Sync/actions/workflows/build.yml/badge.svg)](https://github.com/omerfatihozdemir3866-cyber/Universal-RTC-NTP-Sync/actions/workflows/build.yml) · [Türkçe](README.tr.md) · [Test plan](TESTING.md) · [MIT](LICENSE)
 
 An Arduino library for ESP32 that writes UTC to a real-time clock, restores system time offline and measures how fast a module gains or loses time. One API covers five chips. No external Arduino libraries are required.
 
-**Experimental 0.2.3.** All five drivers have simulated register tests. The original [DS1302 project](https://github.com/omerfatihozdemir3866-cyber/ESP32S3-DS1302-NTP-Sync) was tested on hardware. This new library still needs hardware validation on all five chips. No drift figures in the tests are physical measurements.
+**Experimental 0.3.0.** All five drivers have simulated register tests. The original [DS1302 project](https://github.com/omerfatihozdemir3866-cyber/ESP32S3-DS1302-NTP-Sync) was tested on hardware. This new library still needs hardware validation on all five chips. No drift figures in the tests are physical measurements.
 
 **PCF8523 backup.** Single-clock examples report the battery switching mode at startup. After confirming the battery and wiring, set `ENABLE_PCF8523_BACKUP` to `true` at the top of the sketch for standard switchover. The default `false` preserves the existing setting. Check the serial monitor. Register readback cannot prove battery health. Test time retention without main power and with Wi-Fi offline.
 
@@ -20,7 +22,7 @@ An Arduino library for ESP32 that writes UTC to a real-time clock, restores syst
 
 ## Pick your hardware
 
-| Chip | Constructor | Connection | Hardware test for 0.2.3 |
+| Chip | Constructor | Connection | Hardware test for 0.3.0 |
 | --- | --- | --- | --- |
 | [DS1302](https://www.analog.com/media/en/technical-documentation/data-sheets/DS1302.pdf) | `rtcntp::Ds1302 rtc(10, 9, 8);` | CLK, DAT, RST in that order | Pending |
 | [DS3231](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf) | `rtcntp::Ds3231 rtc;` | I²C 0x68 | Pending |
@@ -36,7 +38,7 @@ For I²C, connect SDA, SCL and common ground using the board's pin map. Use 100 
 
 1. Install the ESP32 Arduino core 3.x. The CI target is 3.3.6.
 2. Download the library ZIP from [Releases](https://github.com/omerfatihozdemir3866-cyber/Universal-RTC-NTP-Sync/releases). In Arduino IDE choose **Sketch → Include Library → Add .ZIP Library**.
-3. Open **File → Examples → Universal RTC NTP Sync → BasicSync**. Save a personal copy. Select the driver from the table. For DS1302 remove `Wire.begin()`.
+3. Open **File → Examples → UniversalRtcNtp → BasicSync**. Save a personal copy. Select the driver from the table. For DS1302 remove `Wire.begin()`.
 4. In that copy, enter your Wi-Fi settings or add a local `secrets.h` defining WIFI_SSID and WIFI_PASSWORD. Keep credentials private. Open the serial monitor at 115200 baud.
 
 **Migration.** The earlier DS1302 sketch could write local time. Run BasicSync once to replace it with UTC before offline use. Apply the local time zone only for display. A valid existing date gives no clue which time zone was used.
