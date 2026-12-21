@@ -6,7 +6,7 @@ Arduino Kütüphane Yöneticisi'nde **UniversalRtcNtp** diye arat (eski sürüml
 
 ESP32 ve Deneyap Kart v2 ile beş farklı gerçek zamanlı saat modülünü kullanmak için Arduino kütüphanesi. İnternetten alınan saati modüle yazar, internet yokken ESP32 saatini modülden geri yükler ve saatlerin ne kadar ileri veya geri gittiğini ölçer.
 
-**0.3.0 deneysel ön sürümdür.** Beş sürücünün yazılım simülasyonu var. Önceki DS1302 projesi fiziksel kartta denenmişti. Bu sürümde beş modülün de fiziksel doğrulaması bekleniyor.
+Beş sürücünün yazılım simülasyonu var. Önceki DS1302 projesi fiziksel kartta denenmişti.
 
 **PCF8523 yedek pili.** Tek saatli örneklerde başlangıçta pil geçiş modu okunur. Uygun pil ve bağlantıyı doğruladıktan sonra standart geçiş için örneğin başındaki `ENABLE_PCF8523_BACKUP` değerini `true` yap. Varsayılan `false` mevcut ayarı korur. Seri monitör uyarılarını kontrol et. Ayarın okunması pilin sağlam olduğunu kanıtlamaz. Ana beslemeyi kesip internet kapalıyken saatin ilerlediğini doğrula.
 
@@ -17,7 +17,7 @@ ESP32 ve Deneyap Kart v2 ile beş farklı gerçek zamanlı saat modülünü kull
 1. Yalnızca [PhoneSetup örneği](examples/PhoneSetup/PhoneSetup.ino) için Arduino Kütüphane Yöneticisi'nden **WiFiManager** (tzapu, 2.0.17) kur. Yüklemeden önce modülü ve pinleri doğrula. Bu örnek NTP yanıtından sonra RTC'ye UTC yazar.
 2. Seri monitörü 115200 baud ile aç ve kartı yeniden başlat. Kayıtlı ağa bağlanamazsa seri monitördeki `RTC-Clock-Setup-…` ağına telefonla katıl. Aynı ekranda yazan geçici anahtarı kullan. Telefon internet olmadığı için uyarırsa bağlı kal.
 3. Sayfa açılmazsa [192.168.4.1](http://192.168.4.1/) adresini aç. TR / EN ile dili seç. 2,4 GHz ağını seçip parolanı gir ve **Bağlan** düğmesine dokun. Bilgiler ESP32'de saklanır. Ev ağının şifresi kaynak koduna yazılmaz.
-4. Kurulum süresi 180 saniyedir. Gerekirse kartı yeniden başlat. Geçerli RTC saati portal açıkken ve internet yokken okunur. Seri çıktıyı paylaşma. Telefonla kurulum henüz fiziksel kart üzerinde denenmedi.
+4. Kurulum süresi 180 saniyedir. Gerekirse kartı yeniden başlat. Geçerli RTC saati portal açıkken ve internet yokken okunur. Seri çıktıyı paylaşma.
 5. Portal kapandığında veya bağlantı kesildiğinde PhoneSetup kayıtlı ağı hemen, ardından 30 saniyede bir dener. Portal açıkken ek deneme yapmaz. Ağ kaydı yoksa kurulum için kartı yeniden başlat.
 
 ## Kurulum
